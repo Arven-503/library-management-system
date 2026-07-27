@@ -1,53 +1,319 @@
-# Tarea: Sistema de Gestión de Biblioteca (Mini-Aplicación OOP)
+# Sistema de Gestión Bibliotecaria
 
-## Objetivo
-Completar la implementación de un sistema de gestión de biblioteca utilizando PHP y Programación Orientada a Objetos (OOP). Se te proporciona la estructura base de archivos y clases. Tu misión es rellenar la lógica faltante.
+Aplicación web desarrollada en PHP utilizando Programación Orientada a Objetos (POO) y 
+MySQL para la administración de una biblioteca.
 
-## Configuración Inicial
+El sistema permite gestionar libros, usuarios y préstamos mediante operaciones CRUD, 
+utilizando PDO para la conexión con la base de datos y aplicando conceptos como 
+encapsulamiento, clases, métodos, getters/setters y relaciones entre tablas.
 
-1.  **Base de Datos**:
-    *   Abre tu gestor de base de datos (phpMyAdmin, MySQL Workbench, etc.).
-    *   Importa o ejecuta el script SQL contenido en el archivo `biblioteca.sql`.
-    *   Esto creará la base de datos `biblioteca` y las tablas necesarias (`libros`, `usuarios`, `prestamos`).
+---
 
-2.  **Servidor Local**:
-    *   Asegúrate de ejecutar este proyecto dentro de un servidor local (como XAMPP, Laragon, o el servidor integrado de PHP).
+# Tecnologías utilizadas
 
-## Instrucciones de Implementación
+- PHP 8+
+- MySQL
+- PDO
+- HTML5
+- CSS
+- XAMPP
+- Programación Orientada a Objetos (POO)
 
-Busca los comentarios `// TODO` en los archivos para saber exactamente qué implementar. Se recomienda seguir este orden:
+---
 
-### Paso 1: Conexión a Base de Datos
-**Archivo:** `classes/Database.php`
-*   Implementa el método `getConnection()` para retornar una conexión PDO válida a la base de datos `biblioteca`.
-*   Asegúrate de que las credenciales (usuario/password) coincidan con tu configuración local.
+# Requisitos del sistema
 
-### Paso 2: Clases de Modelo
-**Archivos:** `classes/Libro.php`, `classes/Usuario.php`, `classes/Prestamo.php`
-*   Completa los **constructores** para inicializar los atributos de la clase.
-*   Implementa todos los métodos **Getters** y **Setters** para cada propiedad privada.
+Antes de ejecutar el proyecto se necesita:
 
-### Paso 3: Lógica de Negocio (Gestor)
-**Archivo:** `classes/Biblioteca.php`
-Esta clase centraliza la funcionalidad. Debes implementar:
-*   **Constructor**: Inicializar la conexión a la base de datos usando la clase `Database`.
-*   **CRUD de Libros**: Métodos `agregarLibro`, `editarLibro`, `eliminarLibro`, `obtenerLibros`.
-*   **CRUD de Usuarios**: Métodos `agregarUsuario`, `editarUsuario`, `eliminarUsuario`, `obtenerUsuarios`.
-*   **Gestión de Préstamos**:
-    *   `prestarLibro($libro_id, $usuario_id)`: Debe crear el registro en la tabla `prestamos` Y disminuir el campo `cantidad` en la tabla `libros`.
-    *   `devolverLibro($prestamo_id)`: Debe actualizar la `fecha_devolucion` y `estado` en `prestamos`, Y aumentar el campo `cantidad` en la tabla `libros`.
+- XAMPP instalado.
+- Apache activo.
+- MySQL activo.
+- PHP 8 o superior.
+- Navegador web.
 
-### Paso 4: Interfaz de Usuario
-**Archivo:** `index.php`
-*   Implementa la lógica para recibir parámetros (por ejemplo `?action=crear_libro`) y llamar a los métodos correspondientes de la clase `Biblioteca`.
-*   Diseña la interfaz HTML para:
-    *   Listar libros, usuarios y préstamos activos.
-    *   Formularios para agregar nuevos libros y usuarios.
-    *   Botones/Enlaces para "Prestar", "Devolver", "Editar" y "Eliminar".
+---
 
-## Requisitos
-*   El código debe ser limpio y ordenado.
-*   La lógica de negocio debe estar encapsulada en las clases, no en la vista (`index.php` debe usarse principalmente para mostrar datos y capturar input).
-*   No es necesario un sistema de login/autenticación.
+# Instalación
 
-¡Mucho éxito con tu implementación!
+## 1. Descargar el proyecto
+
+Clonar el repositorio o descargarlo como ZIP.
+
+Colocar la carpeta del proyecto dentor de:
+
+C:\xampp\htdocs
+
+Ejemplo:
+
+C:\xampp\htdocs\library-management-system
+
+---
+
+## 2. Configurar la base de datos
+
+1. Iniciar **Apache** y **MySQL** desde XAMPP.
+
+2. Abrir phpMyAdmin:
+
+http://localhost/phpmyadmin
+
+3. Importar el archivo:
+
+biblioteca.sql
+
+El script creará automáticamente la base de datos:
+
+biblioteca
+
+con las siguientes tablas:
+
+- `libros`
+- `usuarios`
+- `prestamos`
+
+---
+
+## 3. Configurar conexión a MySQL
+
+Archivo:
+
+classes/Database.php
+
+Configuración utilizada por defecto:
+
+Host: localhost
+Base de datos: biblioteca
+Usuario: root
+Contraseña: 
+
+Si la configuración de MySQL es diferente, modificar estos valores en el archivo.
+
+---
+
+## 4. Ejecutar el proyecto
+
+Abrir el navegador y acceder a:
+
+http://localhost/library-management-system/
+
+---
+
+# Estructura del proyecto
+
+library-management-system
+
+│
+├── index.php
+├── biblioteca.sql
+├── README.md
+│
+└── classes
+    ├── Database.php
+    ├── Biblioteca.php
+    ├── Libro.php
+    ├── Usuario.php
+    └── Prestamo.php
+
+---
+
+# Funcionalidades implementadas
+
+## Gestión de libros
+
+Permite:
+
+- Crear nuevos libros.
+- Mostrar catálogo de libros.
+- Editar información de libros.
+- Eliminar libros.
+- Controlar cantidad disponible.
+
+Datos gestionados:
+
+- Título.
+- Autor.
+- ISBN.
+- Cantidad disponible.
+
+---
+
+## Gestión de usuarios
+
+Permite:
+
+- Registrar usuarios.
+- Mostrar usuarios registrados.
+- Editar información.
+- Eliminar usuarios.
+
+Datos gestionados:
+
+- Nombre.
+- Correo electrónico.
+- Teléfono.
+
+---
+
+## Gestión de préstamos
+
+Permite:
+
+- Registrar préstamos de libros.
+- Asociar usuarios con libros.
+- Mostrar préstamos activos.
+- Registrar devoluciones.
+
+Cuando se realiza un préstamo:
+
+- Se crea un registro en la tabla `prestamos`.
+- Se reduce la cantidad disponible del libro.
+
+Cuando se realiza una devolución:
+
+- Se actualiza el estado del préstamo.
+- Se registra la fecha de devolución.
+- Se aumenta nuevametne la cantidad disponible del libro.
+
+---
+
+# Arquitectura del proyecto
+
+El sistema está organizado aplicando Programación Orientada a Objetos.
+
+## Clase Database
+
+Responsable de:
+
+- Crear la conexión con MySQL.
+- Administrar la conexión mediante PDO.
+- Manejar errores de conexión.
+
+---
+
+## Clase Libro
+
+Representa la entidad libro.
+
+Incluye:
+
+- Atributos privados.
+- Constructor.
+- Getters.
+- Setters.
+
+---
+
+## Clase Usuario
+
+Representa la entidad usuario.
+
+Incluye:
+
+- Atributos privados.
+- Constructor.
+- Getters.
+- Setters.
+
+---
+
+## Clase Prestamo
+
+Representa la entidad préstamo.
+
+Incluye:
+
+- Libro asociado.
+- Usuario asociado.
+- Fecha de préstamo.
+- Fecha de devolución.
+- Estado del préstamo.
+
+---
+
+## Clase Biblioteca
+
+Contiene la lógica principal del sistema.
+
+Responsable de:
+
+- Operaciones CRUD.
+- Consultas SQL.
+- Gestión de libros.
+- Gestión de usuarios.
+- Gestión de préstamos.
+- Actualización de inventario.
+
+---
+
+# Base de datos
+
+La base de datos utiliza tres tablas principales:
+
+## Tabla libros
+
+Almacena:
+
+- ID del libro.
+- Título.
+- Autor.
+- ISBN.
+- Cantidad disponible.
+
+---
+
+## Tabla usuarios
+
+Almacena:
+
+- ID del usuario.
+- Nombre.
+- Email.
+- Teléfono.
+
+---
+
+## Tabla prestamos
+
+Relaciona libros y usuarios.
+
+Almacena:
+
+- Libro prestado.
+- Usuario que realiza el préstamo.
+- Fecha del préstamo.
+- Fecha de devolución.
+- Estado.
+
+Relaciones:
+
+usuarios
+    |
+    |
+prestamos
+    |
+    |
+libros
+
+---
+
+# Capturas del sistema
+
+Agregar capturass mostrando:
+
+- Página principal.
+- Registro de libros.
+- Registro de usuarios.
+- Lista de préstamos activos.
+- Proceso de devolución.
+
+---
+
+# Autor
+
+Proyecto desarrolado como práctica de:
+
+- PHP.
+- Programación Orientada a Objetos.
+- MySQL.
+- CRUD.
+- Conexión PDO.

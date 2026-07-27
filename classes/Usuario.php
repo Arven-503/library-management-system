@@ -1,5 +1,4 @@
 <?php
-
 class Usuario {
     private $id;
     private $nombre;
@@ -7,35 +6,17 @@ class Usuario {
     private $telefono;
 
     public function __construct($nombre = null, $email = null, $telefono = null) {
-        // TODO: Inicializar atributos
+        $this->nombre = $nombre;
+        $this->email = $email;
+        $this->telefono = $telefono;
     }
 
-    // Getters y Setters
-    public function getId() {
-        // TODO
-    }
-
-    public function getNombre() {
-        // TODO
-    }
-
-    public function setNombre($nombre) {
-        // TODO
-    }
-
-    public function getEmail() {
-        // TODO
-    }
-
-    public function setEmail($email) {
-        // TODO
-    }
-
-    public function getTelefono() {
-        // TODO
-    }
-
-    public function setTelefono($telefono) {
-        // TODO
-    }
+    public function getId() { return $this->id; }
+    public function getNombre() { return $this->nombre; }
+    public function setNombre($nombre) { $this->nombre = $nombre; }
+    public function getEmail() { return $this->email; }
+    public function setEmail($email) { $this->email = $email; }
+    public function getTelefono() { return $this->telefono; }
+    public function setTelefono($telefono) { $this->telefono = $telefono; }
 }
+?>
